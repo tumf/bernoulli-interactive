@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bernoulli Interactive</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Plotly (client-side) -->
+  <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+  <!-- KaTeX (optional, for equations) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>ベルヌーイの定理 Interactive（静的版 / Cloudflare Pages向け）</h1>
+    <p class="sub">1D・定常・非圧縮・非粘性（教科書モデル）</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>モデル</h2>
+      <p>流線上で：</p>
+      <div class="eq" data-eq="p(x) + \frac{1}{2}\rho v(x)^2 + \rho g z(x) = \mathrm{const}"></div>
+      <p>流量 <span class="mono">Q</span> と断面積 <span class="mono">A(x)</span> から：</p>
+      <div class="eq" data-eq="v(x)=\frac{Q}{A(x)}"></div>
+      <p>（損失は未導入。後で Darcy–Weisbach 等を足せます）</p>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <h2>パラメータ</h2>
+        <div class="controls">
+          <div class="row"><label>密度 ρ [kg/m³]</label><input id="rho" type="number" step="10" value="1000" /></div>
+          <div class="row"><label>重力加速度 g [m/s²]</label><input id="g" type="number" step="0.1" value="9.80665" /></div>
+          <div class="row"><label>流量 Q [m³/s]</label><input id="Q" type="number" step="0.005" value="0.02" /></div>
+          <div class="row"><label>入口圧 p₁ [Pa]</label><input id="p1" type="number" step="100" value="101325" /></div>
+          <div class="row"><label>入口高さ z₁ [m]</label><input id="z1" type="number" step="0.1" value="0" /></div>
+          <div class="row"><label>入口断面積 A₁ [m²]</label><input id="A1" type="number" step="0.001" value="0.01" /></div>
+
+          <hr/>
+          <div class="row"><label>離散点数</label><input id="nx" type="range" min="50" max="600" step="10" value="200" /><span id="nx_val" class="mono">200</span></div>
+
+          <div class="row"><label>最小断面積 A_min [m²]</label><input id="Amin" type="number" step="0.0005" value="0.004" /></div>
+          <div class="row"><label>絞り中心 (0..1)</label><input id="throat_center" type="range" min="0" max="1" step="0.01" value="0.5" /><span id="throat_center_val" class="mono">0.50</span></div>
+          <div class="row"><label>絞り幅 (0..1)</label><input id="throat_width" type="range" min="0.02" max="0.8" step="0.01" value="0.25" /><span id="throat_width_val" class="mono">0.25</span></div>
+
+          <div class="row"><label>高さ振幅 z_amp [m]</label><input id="z_amp" type="number" step="0.1" value="0.5" /></div>
+          <div class="row"><label>高さの全体傾き z_slope [m] (出口-入口)</label><input id="z_slope" type="number" step="0.1" value="0" /></div>
+
+          <div class="row"><label>エネルギー各項も表示</label><input id="show_terms" type="checkbox" checked /></div>
+          <button id="reset">デフォルトに戻す</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>グラフ</h2>
+        <div class="plots">
+          <div id="plot_p" class="plot"></div>
+          <div id="plot_v" class="plot"></div>
+          <div id="plot_shape" class="plot"></div>
+          <div id="plot_terms" class="plot"></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="card">
+      <h2>注意</h2>
+      <ul>
+        <li>これは教科書モデル（定常・非圧縮・非粘性・流線上）です。</li>
+        <li>現実の配管では損失（摩擦・局所損失）で圧力が追加で落ちます。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://github.com/tumf/bernoulli-interactive" target="_blank" rel="noreferrer">GitHub</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

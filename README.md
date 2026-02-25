@@ -1,12 +1,26 @@
-# Bernoulli Interactive (Streamlit)
+# Bernoulli Interactive
 
-1D steady incompressible Bernoulli demo with interactive sliders.
+ベルヌーイの定理（1D・定常・非圧縮・非粘性）のインタラクティブ可視化。
 
-## Run
+## 1) 静的版（Cloudflare Pages向け）
+
+- `site/` がそのまま静的サイトです（HTML/JS）。
+- Plotly.js をブラウザ側で使って描画します。
+
+ローカルで開く：
 
 ```bash
-cd bernoulli-interactive
-python -m venv .venv
+open site/index.html
+```
+
+Cloudflare Pages 設定：
+- **Build command**: 空（None）
+- **Build output directory**: `site`
+
+## 2) Streamlit版（ローカル実行用・任意）
+
+```bash
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
@@ -14,16 +28,6 @@ streamlit run app.py
 
 ## Model (textbook)
 
-We assume steady, inviscid, incompressible flow along a streamline:
+\(p(x) + \frac{1}{2}\rho v(x)^2 + \rho g z(x) = \mathrm{const}\)
 
-p(x) + 1/2 ρ v(x)^2 + ρ g z(x) = const
-
-Given volumetric flow rate Q and cross-sectional area A(x):
-
-v(x) = Q / A(x)
-
-Then
-
-p(x) = p1 + 1/2 ρ (v1^2 - v(x)^2) + ρ g (z1 - z(x))
-
-(Optionally: add head loss later.)
+\(v(x) = Q / A(x)\)
